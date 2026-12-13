@@ -1,4 +1,6 @@
-# TimTools – tools.timjungk.de
+# TimTools
+
+[Kopfrechentrainer öffnen](https://timj0212.github.io/personal-apps/)
 
 Statische Website ohne Build-Schritt. `index.html` öffnet den Kopfrechentrainer.
 
@@ -9,13 +11,10 @@ Im Projektordner `python -m http.server 8000 --bind 127.0.0.1` ausführen und
 
 ## Veröffentlichen
 
-1. `index.html`, `style.css`, `app.js`, `logo.svg`, `manrope-latin-wght-normal.woff2`
-   und die zugehörige Schriftlizenz `LICENSE` in das öffentliche Verzeichnis
-   des Webhosters hochladen.
-2. `tools.timjungk.de` beim Hoster als Domain für dieses Verzeichnis hinterlegen.
-3. Beim DNS-Anbieter für `timjungk.de` den Eintrag `tools` auf das vom Hoster
-   angegebene Ziel setzen (CNAME für einen Hostnamen oder A/AAAA für IP-Adressen).
-4. HTTPS für die Subdomain aktivieren und `https://tools.timjungk.de` aufrufen.
+GitHub Pages veröffentlicht das Stammverzeichnis des Branches `main` bei jedem
+Push auf `origin`. Die Datei `.nojekyll` deaktiviert die Jekyll-Verarbeitung.
+Damit die Website unter `/personal-apps/` funktioniert, sind alle lokalen
+Dateien relativ verlinkt.
 
 Die Website lädt die Schrift lokal. Rechenarten, Zahlenraum und Farbschema
 werden im Browser gespeichert. Der Trainingsstand gilt bis zum Neustart oder Neuladen.

@@ -66,10 +66,7 @@ function nextTask() {
   previous = expression;
   const task = $("#task");
   task.classList.toggle("long", expression.length > 7);
-  task.textContent = expression + " = ";
-  const mark = document.createElement("span");
-  mark.textContent = "?";
-  task.append(mark);
+  task.textContent = expression;
 }
 
 function updateStats() {
@@ -95,7 +92,7 @@ function restart() {
 function check() {
   if (nextTimer) return;
   if (!answer.value) {
-    $("#feedback").textContent = "Gib eine Zahl ein.";
+    $("#feedback").textContent = "Bitte eine Zahl eingeben.";
     answer.focus();
     return;
   }
@@ -109,7 +106,7 @@ function check() {
   updateStats();
   answer.readOnly = true;
   $(".controls").classList.add(correct ? "good" : "bad");
-  $("#feedback").textContent = correct ? "Richtig!" : `Die Lösung ist ${result}.`;
+  $("#feedback").textContent = correct ? "Richtig" : `Lösung: ${result}`;
   nextTimer = setTimeout(nextTask, correct ? 550 : 2000);
 }
 
@@ -163,7 +160,7 @@ $("#settings").onclick = () => {
 };
 form.onchange = () => {
   operations[0].setCustomValidity(operations.some(input => input.checked)
-    ? "" : "Wähle mindestens eine Rechenart.");
+    ? "" : "Bitte mindestens eine Rechenart auswählen.");
 };
 form.onsubmit = event => {
   event.preventDefault();

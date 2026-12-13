@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kopfrechnen – TimTools</title>
+  <meta name="description" content="Trainiere Kopfrechnen mit Plus, Minus, Mal und Geteilt. Wähle deinen Zahlenraum und verbessere deine Serie.">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="fire" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 23C2 23 1 12 7 7q0 3 2 4c3-4 3-7 2-10 5 2 7 6 7 10q1-1 1-3c5 7 1 15-7 15Z"/><path fill="#ffda74" stroke="none" d="M12 22c-5 0-5-5-2-7q0 2 1 2 2-2 2-5c5 5 3 10-1 10Z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="erase" viewBox="0 0 24 24"><path d="M10 5h10q2 0 2 2v10q0 2-2 2H10q-1 0-2-1l-6-6 6-6q1-1 2-1Z"/><path d="m12 10 4 4m0-4-4 4"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1 7"/></symbol>
+  </svg>
+  <header>
+    <nav>
+      <a class="brand" href="./"><img src="logo.svg" alt="" width="34" height="34">Tim<span>Tools</span></a>
+      <button id="tools"><svg><use href="#grid"/></svg>Alle Tools</button>
+      <button id="theme" aria-label="Dunkelmodus" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <h1>Kopfrechnen</h1>
+        <p id="summary">Addition &amp; Subtraktion · Bis 100</p>
+      </div>
+      <button class="square" id="settings" aria-label="Einstellungen"><svg><use href="#sliders"/></svg></button>
+    </div>
+    <section class="trainer" aria-label="Training">
+      <div class="stats">
+        <div><i class="green"><svg><use href="#check"/></svg></i><div><strong id="score">0</strong>Richtig</div></div>
+        <div><i class="orange"><svg><use href="#fire"/></svg></i><div><strong id="streak">0</strong>Serie</div></div>
+        <div><i class="blue"><svg><use href="#clock"/></svg></i><div><strong id="time">00:00</strong>Zeit</div></div>
+      </div>
+      <div class="exercise">
+        <svg class="art left" viewBox="0 0 74 104" aria-hidden="true">
+          <path stroke="#9ebafa" stroke-width="4" d="m21 14 6 19m-13-7 20-6"/>
+          <circle cx="58" cy="56" r="3.5" fill="#ffc575" stroke="none"/>
+          <path stroke="#94dfce" stroke-width="4" d="M5 85q4-9 10-3t10-3 10-3"/>
+        </svg>
+        <div id="task" aria-live="polite"></div>
+        <svg class="art right" viewBox="0 0 74 104" aria-hidden="true">
+          <circle cx="44" cy="24" r="7" stroke-width="4" stroke="#9bded1"/>
+          <path stroke="#ffbf70" stroke-width="4" d="m11 65 14 4"/>
+          <path stroke="#a0baff" stroke-width="4" d="m52 74 10 16m-13-3 16-10"/>
+        </svg>
+      </div>
+      <div class="controls">
+        <input id="answer" aria-label="Deine Antwort" placeholder="Deine Antwort" inputmode="none" autocomplete="off" maxlength="4" pattern="[0-9]*">
+        <div id="feedback" role="status"></div>
+        <div class="keys">
+          <button>1</button><button>2</button><button>3</button>
+          <button>4</button><button>5</button><button>6</button>
+          <button>7</button><button>8</button><button>9</button>
+          <button id="back" aria-label="Ziffer löschen"><svg><use href="#erase"/></svg></button>
+          <button>0</button>
+          <button id="submit" class="primary" aria-label="Antwort prüfen"><svg><use href="#check"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <button id="restart"><svg><use href="#reset"/></svg>Neu starten</button>
+  </main>
+  <dialog id="options" aria-labelledby="opts-title">
+    <form>
+      <h2 id="opts-title">Einstellungen</h2>
+      <button class="close" type="button" aria-label="Schließen"><svg><use href="#cross"/></svg></button>
+      <fieldset>
+        <legend>Rechenarten</legend>
+        <label><input type="checkbox" name="op" value="+"> Addition</label>
+        <label><input type="checkbox" name="op" value="−"> Subtraktion</label>
+        <label><input type="checkbox" name="op" value="×"> Multiplikation</label>
+        <label><input type="checkbox" name="op" value="÷"> Division</label>
+      </fieldset>
+      <label for="range">Zahlenraum</label>
+      <select id="range" name="range">
+        <option value="10">Bis 10</option><option value="20">Bis 20</option>
+        <option value="100">Bis 100</option><option value="1000">Bis 1.000</option>
+      </select>
+      <button class="primary">Training neu starten</button>
+    </form>
+  </dialog>
+  <dialog id="directory" aria-labelledby="all-title">
+    <h2 id="all-title">Alle Tools</h2>
+    <button class="close" aria-label="Schließen"><svg><use href="#cross"/></svg></button>
+    <button class="current">Kopfrechnen <svg><use href="#check"/></svg></button>
+  </dialog>
+</body>
+</html>

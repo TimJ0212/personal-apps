@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kopfrechnen – TimTools</title>
-  <meta name="description" content="Kopfrechentraining mit frei wählbaren Grundrechenarten und Zahlenräumen bis 1.000.">
+  <title>TimTools – Konzentration &amp; Gedächtnis</title>
+  <meta name="description" content="Sechs Übungen für Konzentration, Gedächtnis, Rechnen und Tippgeschwindigkeit.">
   <link rel="icon" href="logo.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
+  <script defer src="training.js"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,12 +23,16 @@
   </svg>
   <header>
     <nav>
-      <a class="brand" href="./"><img src="logo.svg" alt="" width="26" height="26">TimTools</a>
-      <button id="tools"><svg><use href="#grid"/></svg>Alle Tools</button>
+      <a class="brand" href="#"><img src="logo.svg" alt="" width="26" height="26">TimTools</a>
+      <a id="tools" href="#"><svg><use href="#grid"/></svg>Alle Tools</a>
       <button id="theme" aria-label="Dunkelmodus" aria-pressed="false"><svg><use href="#moon"/></svg></button>
     </nav>
   </header>
-  <main>
+  <main id="home">
+    <h1>Konzentration &amp; Gedächtnis</h1>
+    <div id="catalog"></div>
+  </main>
+  <main id="math" hidden>
     <div class="heading">
       <div>
         <h1>Kopfrechnen</h1>
@@ -59,6 +64,19 @@
     </section>
     <button id="restart"><svg><use href="#reset"/></svg>Neu starten</button>
   </main>
+  <main id="training" hidden>
+    <div class="heading">
+      <div>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </div>
+    </div>
+    <section class="trainer">
+      <div class="stats" id="metrics"></div>
+      <div id="session"></div>
+    </section>
+    <button id="reset-training"><svg><use href="#reset"/></svg>Neu starten</button>
+  </main>
   <dialog id="options" aria-labelledby="opts-title">
     <form>
       <h2 id="opts-title">Einstellungen</h2>
@@ -77,11 +95,6 @@
       </select>
       <button class="primary">Training neu starten</button>
     </form>
-  </dialog>
-  <dialog id="directory" aria-labelledby="all-title">
-    <h2 id="all-title">Alle Tools</h2>
-    <button class="close" aria-label="Schließen"><svg><use href="#cross"/></svg></button>
-    <button class="current">Kopfrechnen <svg><use href="#check"/></svg></button>
   </dialog>
 </body>
 </html>

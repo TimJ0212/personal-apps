@@ -2,7 +2,7 @@
 
 const $ = selector => document.querySelector(selector);
 const answer = $("#answer");
-const form = $("form");
+const form = $("#options form");
 const options = $("#options");
 const operations = [...form.elements.op];
 const ranges = [...$("#range").options].map(option => Number(option.value));
@@ -138,7 +138,7 @@ $(".keys").onclick = event => {
 };
 
 document.addEventListener("keydown", event => {
-  if ($("dialog[open]") || event.ctrlKey || event.metaKey || event.altKey) return;
+  if ($("#math").hidden || $("dialog[open]") || event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.key === "Enter" && !event.target.closest("button")) {
     event.preventDefault();
     if (!event.repeat) check();
@@ -148,10 +148,7 @@ document.addEventListener("keydown", event => {
   }
 });
 
-$("#tools").onclick = () => $("#directory").showModal();
-for (const button of document.querySelectorAll(".close, .current")) {
-  button.onclick = () => button.closest("dialog").close();
-}
+$("#options .close").onclick = () => options.close();
 $("#settings").onclick = () => {
   for (const input of operations) input.checked = ops.includes(input.value);
   $("#range").value = range;
@@ -172,5 +169,3 @@ form.onsubmit = event => {
 };
 
 $("#restart").onclick = restart;
-restart();
-setInterval(updateStats, 1000);
